@@ -3,6 +3,7 @@ import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/Home";
 import { CategoriaForm } from "./pages/categorias/CategoriaForm";
 import { CategoriaList } from "./pages/categorias/CategoriaList";
+import { LocacaoForm } from "./pages/locacoes/LocacaoForm";
 import { MarcaForm } from "./pages/marcas/MarcaForm";
 import { MarcaList } from "./pages/marcas/MarcaList";
 import { ModeloForm } from "./pages/modelos/ModeloForm";
@@ -39,6 +40,7 @@ function App() {
           <Route path="/clientes" element={<ClienteList />} />
           <Route path="/clientes/novo" element={<ClienteForm />} />
           <Route path="/clientes/:id" element={<ClienteForm />} />
+          <Route path="/locacoes/novo" element={<LocacaoForm />} />
         </Routes>
       </main>
     </>
