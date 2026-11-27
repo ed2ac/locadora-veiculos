@@ -3,7 +3,10 @@ import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/Home";
 import { CategoriaForm } from "./pages/categorias/CategoriaForm";
 import { CategoriaList } from "./pages/categorias/CategoriaList";
+import { DevolucaoForm } from "./pages/locacoes/DevolucaoForm";
+import { LocacaoDetalhe } from "./pages/locacoes/LocacaoDetalhe";
 import { LocacaoForm } from "./pages/locacoes/LocacaoForm";
+import { LocacaoList } from "./pages/locacoes/LocacaoList";
 import { MarcaForm } from "./pages/marcas/MarcaForm";
 import { MarcaList } from "./pages/marcas/MarcaList";
 import { ModeloForm } from "./pages/modelos/ModeloForm";
@@ -40,7 +43,10 @@ function App() {
           <Route path="/clientes" element={<ClienteList />} />
           <Route path="/clientes/novo" element={<ClienteForm />} />
           <Route path="/clientes/:id" element={<ClienteForm />} />
+          <Route path="/locacoes" element={<LocacaoList />} />
           <Route path="/locacoes/novo" element={<LocacaoForm />} />
+          <Route path="/locacoes/:id" element={<LocacaoDetalhe />} />
+          <Route path="/locacoes/:id/devolucao" element={<DevolucaoForm />} />
         </Routes>
       </main>
     </>
