@@ -5,14 +5,12 @@ import { Button } from "../../components/Button";
 import { Select } from "../../components/Select";
 import { Table } from "../../components/Table";
 import type { Cliente } from "../../models/Cliente";
-import type { Locacao, StatusLocacao } from "../../models/Locacao";
+import { coresStatus, type Locacao } from "../../models/Locacao";
 import type { Veiculo } from "../../models/Veiculo";
 import { clienteService } from "../../service/clienteService";
 import { formatarData, formatarMoeda } from "../../service/formatacao";
 import { locacaoService } from "../../service/locacaoService";
 import { veiculoService } from "../../service/veiculoService";
-
-export const coresStatus: Record<StatusLocacao, string> = { ABERTA: "primary", FINALIZADA: "success", CANCELADA: "secondary" };
 
 // RF14: listagem com filtro por status e por cliente
 export function LocacaoList() {

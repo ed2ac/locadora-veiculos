@@ -9,7 +9,7 @@ import { Select } from "../../components/Select";
 import { Table } from "../../components/Table";
 import type { Cliente } from "../../models/Cliente";
 import type { Contrato } from "../../models/Contrato";
-import type { Locacao } from "../../models/Locacao";
+import { coresStatus, type Locacao } from "../../models/Locacao";
 import type { Marca } from "../../models/Marca";
 import type { Modelo } from "../../models/Modelo";
 import { gerarNumeroNota, type NotaFiscal } from "../../models/NotaFiscal";
@@ -26,7 +26,6 @@ import { notaFiscalService } from "../../service/notaFiscalService";
 import { pagamentoService } from "../../service/pagamentoService";
 import { veiculoService } from "../../service/veiculoService";
 import { vistoriaService } from "../../service/vistoriaService";
-import { coresStatus } from "./LocacaoList";
 
 // RF15: todos os dados de uma locação em uma tela; RF12 pagamentos; RF13 nota fiscal
 export function LocacaoDetalhe() {
@@ -44,6 +43,7 @@ export function LocacaoDetalhe() {
   const [nota, setNota] = useState<NotaFiscal | null>(null);
   const [novoPagamento, setNovoPagamento] = useState<Pagamento>({ ...pagamentoInicial, data: hoje() });
   const [confirmarCancelamento, setConfirmarCancelamento] = useState(false);
+  const [falhou, setFalhou] = useState(false);
   const [mensagem, setMensagem] = useState<Mensagem | null>((location.state as { mensagem?: Mensagem } | null)?.mensagem ?? null);
 
   const carregar = async () => {
@@ -61,13 +61,14 @@ export function LocacaoDetalhe() {
       setPagamentos(pags.filter((x) => x.locacaoId === id));
       setNota(notas.find((x) => x.locacaoId === id) ?? null);
     } catch {
-      setMensagem({ type: "danger", message: "Não foi possível carregar a locação." });
+      setFalhou(true);
     }
   };
 
   useEffect(() => { carregar(); }, [id]);
 
-  if (!locacao) return mensagem ? <Alert {...mensagem} /> : <p>Carregando...</p>;
+  if (falhou) return <Alert type="danger" message="Não foi possível carregar a locação. O JSON Server está rodando?" />;
+  if (!locacao) return <p>Carregando...</p>;
 
   const totalPago = pagamentos.filter((p) => p.status === "PAGO").reduce((soma, p) => soma + p.valor, 0);
 

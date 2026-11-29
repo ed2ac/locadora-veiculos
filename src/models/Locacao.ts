@@ -1,5 +1,8 @@
 export type StatusLocacao = "ABERTA" | "FINALIZADA" | "CANCELADA";
 
+// cor do badge de cada status (classes do Bootstrap)
+export const coresStatus: Record<StatusLocacao, string> = { ABERTA: "primary", FINALIZADA: "success", CANCELADA: "secondary" };
+
 export interface Locacao {
   id?: string;
   dataRetirada: string;          // AAAA-MM-DDTHH:mm

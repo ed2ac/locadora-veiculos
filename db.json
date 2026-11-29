@@ -1,0 +1,63 @@
+{
+  "marcas": [
+    { "id": "1", "nome": "Volkswagen" },
+    { "id": "2", "nome": "Chevrolet" },
+    { "id": "3", "nome": "Fiat" },
+    { "id": "4", "nome": "Toyota" }
+  ],
+  "categorias": [
+    { "id": "1", "nome": "Econômico", "valorLocacao": 120 },
+    { "id": "2", "nome": "Intermediário", "valorLocacao": 180 },
+    { "id": "3", "nome": "SUV", "valorLocacao": 260 },
+    { "id": "4", "nome": "Executivo", "valorLocacao": 350 }
+  ],
+  "modelos": [
+    { "id": "1", "nome": "Gol", "ano": 2024, "marcaId": "1", "categoriaId": "1" },
+    { "id": "2", "nome": "Onix", "ano": 2025, "marcaId": "2", "categoriaId": "2" },
+    { "id": "3", "nome": "Mobi", "ano": 2024, "marcaId": "3", "categoriaId": "1" },
+    { "id": "4", "nome": "Corolla Cross", "ano": 2025, "marcaId": "4", "categoriaId": "3" },
+    { "id": "5", "nome": "Corolla", "ano": 2025, "marcaId": "4", "categoriaId": "4" }
+  ],
+  "veiculos": [
+    { "id": "1", "chassi": "9BWZZZ377VT004251", "placa": "ABC1D23", "anoFabricacao": 2024, "cor": "Prata", "kmRodado": 15420, "modeloId": "1" },
+    { "id": "2", "chassi": "9BGKS48U0RG112233", "placa": "BRA2E19", "anoFabricacao": 2025, "cor": "Branco", "kmRodado": 8300, "modeloId": "2" },
+    { "id": "3", "chassi": "9BD341A5XPY556677", "placa": "GOI3F45", "anoFabricacao": 2024, "cor": "Vermelho", "kmRodado": 21050, "modeloId": "3" },
+    { "id": "4", "chassi": "9BRKZAAG0S0889900", "placa": "SUV4G67", "anoFabricacao": 2025, "cor": "Preto", "kmRodado": 5200, "modeloId": "4" },
+    { "id": "5", "chassi": "9BRBDWHE5S0123456", "placa": "EXE5H89", "anoFabricacao": 2025, "cor": "Cinza", "kmRodado": 11800, "modeloId": "5" }
+  ],
+  "manutencoes": [
+    { "id": "1", "data": "2026-10-15", "descricao": "Troca de óleo e filtros", "valor": 280, "veiculoId": "1" },
+    { "id": "2", "data": "2026-11-05", "descricao": "Alinhamento e balanceamento", "valor": 150, "veiculoId": "3" },
+    { "id": "3", "data": "2026-12-05", "descricao": "Revisão dos 20.000 km (agendada)", "valor": 650, "veiculoId": "3" }
+  ],
+  "clientes": [
+    { "id": "1", "nome": "Ana Paula Souza", "cpf": "123.456.789-00", "cnh": "04512345678", "validadeCnh": "2029-03-15", "telefone": "(62) 99111-2233", "email": "ana.souza@email.com", "endereco": "Rua 10, 120 - Setor Oeste, Goiânia" },
+    { "id": "2", "nome": "Bruno Lima", "cpf": "987.654.321-00", "cnh": "07698765432", "validadeCnh": "2028-08-20", "telefone": "(62) 98222-3344", "email": "bruno.lima@email.com", "endereco": "Av. T-9, 900 - Setor Bueno, Goiânia" },
+    { "id": "3", "nome": "Carla Mendes", "cpf": "456.789.123-00", "cnh": "03345678912", "validadeCnh": "2026-05-10", "telefone": "(62) 99333-4455", "email": "carla.mendes@email.com", "endereco": "Rua 24, 45 - Centro, Goiânia" },
+    { "id": "4", "nome": "Diego Rocha", "cpf": "321.654.987-00", "cnh": "05532165498", "validadeCnh": "2030-11-30", "telefone": "(62) 98444-5566", "email": "diego.rocha@email.com", "endereco": "Rua C-140, 300 - Jardim América, Goiânia" }
+  ],
+  "locacoes": [
+    { "id": "1", "dataRetirada": "2026-11-10T09:00", "dataDevolucaoPrevista": "2026-11-13T09:00", "dataDevolucaoReal": "2026-11-13T17:30", "kmRetirada": 14980, "kmDevolucao": 15420, "valorTotal": 480, "status": "FINALIZADA", "clienteId": "1", "veiculoId": "1" },
+    { "id": "2", "dataRetirada": "2026-11-27T10:00", "dataDevolucaoPrevista": "2026-12-02T10:00", "kmRetirada": 8300, "valorTotal": 900, "status": "ABERTA", "clienteId": "2", "veiculoId": "2" },
+    { "id": "3", "dataRetirada": "2026-11-20T08:00", "dataDevolucaoPrevista": "2026-11-22T08:00", "kmRetirada": 5200, "valorTotal": 520, "status": "CANCELADA", "clienteId": "4", "veiculoId": "4" }
+  ],
+  "contratos": [
+    { "id": "1", "numero": "CT-2026-0001", "dataEmissao": "2026-11-10", "termos": "Locação do veículo ABC1D23 por 3 diária(s) de R$ 120,00, valor previsto de R$ 360,00. O cliente se responsabiliza pelo veículo até a devolução.", "locacaoId": "1" },
+    { "id": "2", "numero": "CT-2026-0002", "dataEmissao": "2026-11-27", "termos": "Locação do veículo BRA2E19 por 5 diária(s) de R$ 180,00, valor previsto de R$ 900,00. O cliente se responsabiliza pelo veículo até a devolução.", "locacaoId": "2" },
+    { "id": "3", "numero": "CT-2026-0003", "dataEmissao": "2026-11-20", "termos": "Locação do veículo SUV4G67 por 2 diária(s) de R$ 260,00, valor previsto de R$ 520,00. O cliente se responsabiliza pelo veículo até a devolução.", "locacaoId": "3" }
+  ],
+  "vistorias": [
+    { "id": "1", "tipo": "RETIRADA", "data": "2026-11-10T09:00", "km": 14980, "nivelCombustivel": "CHEIO", "observacoes": "Sem avarias.", "locacaoId": "1" },
+    { "id": "2", "tipo": "DEVOLUCAO", "data": "2026-11-13T17:30", "km": 15420, "nivelCombustivel": "3/4", "observacoes": "Pequeno risco na porta traseira direita.", "locacaoId": "1" },
+    { "id": "3", "tipo": "RETIRADA", "data": "2026-11-27T10:00", "km": 8300, "nivelCombustivel": "CHEIO", "observacoes": "", "locacaoId": "2" },
+    { "id": "4", "tipo": "RETIRADA", "data": "2026-11-20T08:00", "km": 5200, "nivelCombustivel": "CHEIO", "observacoes": "", "locacaoId": "3" }
+  ],
+  "pagamentos": [
+    { "id": "1", "data": "2026-11-10", "valor": 200, "forma": "CARTAO_CREDITO", "status": "PAGO", "locacaoId": "1" },
+    { "id": "2", "data": "2026-11-13", "valor": 280, "forma": "PIX", "status": "PAGO", "locacaoId": "1" },
+    { "id": "3", "data": "2026-11-27", "valor": 300, "forma": "PIX", "status": "PAGO", "locacaoId": "2" }
+  ],
+  "notasFiscais": [
+    { "id": "1", "numero": "000001", "serie": "1", "dataEmissao": "2026-11-13", "valor": 480, "locacaoId": "1" }
+  ]
+}
